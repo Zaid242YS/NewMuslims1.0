@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Muslim Family & Friends Outreach Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .arabic {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-family: 'Times New Roman', serif;
+        }
+        
+        .title {
+            font-size: 32px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 10px;
+        }
+        
+        .attribution {
+            font-size: 14px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .intro {
+            background: #f0f7ff;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid #2a5298;
+        }
+        
+        .intro h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+        
+        .intro p {
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .section-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            padding: 12px 24px;
+            border: none;
+            background: #e0e7ff;
+            color: #1e3c72;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .tab-button:hover {
+            background: #c7d2fe;
+            transform: translateY(-2px);
+        }
+        
+        .tab-button.active {
+            background: #2a5298;
+            color: white;
+        }
+        
+        .section-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .section-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            background: #ffffff;
+            border: 2px solid #e0e7ff;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: #2a5298;
+        }
+        
+        .card h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .card ul {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+        
+        .card li {
+            margin-bottom: 10px;
+            color: #444;
+        }
+        
+        .tip-box {
+            background: #fff7ed;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .tip-box h4 {
+            color: #f59e0b;
+            margin-bottom: 10px;
+        }
+        
+        .conversation-starter {
+            background: #f0fdf4;
+            border-left: 4px solid #10b981;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-style: italic;
+        }
+        
+        .checklist {
+            background: #fef3c7;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 12px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+        
+        .checklist-item input {
+            margin-right: 12px;
+            margin-top: 4px;
+            cursor: pointer;
+        }
+        
+        .checklist-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .progress-section {
+            background: #ede9fe;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+        
+        .progress-bar {
+            background: #e0e7ff;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #059669);
+            width: 0%;
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .quote {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-style: italic;
+        }
+        
+        .quote cite {
+            display: block;
+            margin-top: 10px;
+            font-style: normal;
+            font-weight: 600;
+            color: #991b1b;
+        }
+        
+        .action-button {
+            background: #2a5298;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+        
+        .action-button:hover {
+            background: #1e3c72;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .emphasis {
+            color: #2a5298;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="arabic">بسم الله الرحمن الرحيم</div>
+            <div class="title">New Muslim Family & Friends Outreach Guide</div>
+            <div class="subtitle">Building Bridges While Strengthening Faith</div>
+            <div class="subtitle" style="font-size: 16px; margin-top: 10px;">Following the Tradition of Ahlus Sunnah Wal Jama'ah</div>
+            <div class="attribution">
+                Developed by Zaid Adib Ansari<br>
+                The Balanced Middle Path Academy, LLC (TBMPA, LLC)
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="intro">
+                <h2>Welcome to Your Journey, Dear Brother/Sister</h2>
+                <p>Embracing Islam is a beautiful beginning, but it can also feel lonely when those closest to you don't understand your choice. Islam teaches us that maintaining family ties (<em>silat ar-rahm</em>) is among the most important obligations. This guide will help you deepen your understanding of Islam while learning how to share your faith with love, wisdom, and patience with your family and friends.</p>
+                <p style="margin-top: 15px;"><strong>Remember:</strong> You are not alone. Millions of reverts have walked this path before you, and the global Muslim community (Ummah) is your new family too.</p>
+            </div>
+            
+            <div class="section-tabs">
+                <button class="tab-button active" onclick="showSection('foundations')">Foundation of Faith</button>
+                <button class="tab-button" onclick="showSection('family')">Understanding Family Dynamics</button>
+                <button class="tab-button" onclick="showSection('communication')">Effective Communication</button>
+                <button class="tab-button" onclick="showSection('dawah')">Sharing Your Faith</button>
+                <button class="tab-button" onclick="showSection('challenges')">Overcoming Challenges</button>
+                <button class="tab-button" onclick="showSection('resources')">Continuous Learning</button>
+            </div>
+            
+            <!-- Foundation Section -->
+            <div id="foundations" class="section-content active">
+                <div class="card">
+                    <h3>🕌 The Six Pillars of Iman (Faith)</h3>
+                    <ul>
+                        <li><strong>Belief in Allah:</strong> The One and Only God, Creator of all things</li>
+                        <li><strong>Belief in His Angels:</strong> Created from light to worship and serve Allah</li>
+                        <li><strong>Belief in His Books:</strong> Torah, Gospel, Psalms, and the final revelation, the Quran</li>
+                        <li><strong>Belief in His Messengers:</strong> From Adam to Muhammad (peace be upon them all)</li>
+                        <li><strong>Belief in the Last Day:</strong> Accountability, Paradise, and Hell</li>
+                        <li><strong>Belief in Divine Decree:</strong> Good and bad are from Allah's perfect wisdom</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🤲 The Five Pillars of Islam (Practice)</h3>
+                    <ul>
+                        <li><strong>Shahadah:</strong> Testimony of faith - "There is no god but Allah, and Muhammad is His Messenger"</li>
+                        <li><strong>Salah:</strong> Five daily prayers connecting you to Allah</li>
+                        <li><strong>Zakah:</strong> Obligatory charity (2.5% of wealth annually)</li>
+                        <li><strong>Sawm:</strong> Fasting during Ramadan from dawn to sunset</li>
+                        <li><strong>Hajj:</strong> Pilgrimage to Makkah once in a lifetime if able</li>
+                    </ul>
+                </div>
+                
+                <div class="quote">
+                    "The best of you are those who are best to their families, and I am the best of you to my family."
+                    <cite>- Prophet Muhammad ﷺ (Tirmidhi)</cite>
+                </div>
+                
+                <div class="checklist">
+                    <h4 style="margin-bottom: 15px; color: #1e3c72;">✓ Your Foundation Checklist</h4>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check1" onclick="updateProgress()">
+                        <label for="check1">I understand and can recite the Shahadah in Arabic and my language</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check2" onclick="updateProgress()">
+                        <label for="check2">I have learned how to perform wudu (ablution)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check3" onclick="updateProgress()">
+                        <label for="check3">I am learning the five daily prayers step by step</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check4" onclick="updateProgress()">
+                        <label for="check4">I have connected with a local mosque or Islamic center</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check5" onclick="updateProgress()">
+                        <label for="check5">I am reading/listening to the Quran with translation daily</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Family Dynamics Section -->
+            <div id="family" class="section-content">
+                <div class="card">
+                    <h3>💝 Islamic Perspective on Family Ties</h3>
+                    <p style="margin-bottom: 15px;">Islam places extraordinary emphasis on maintaining family relationships, even when family members don't share your faith.</p>
+                    <ul>
+                        <li><strong>Duty to Parents:</strong> Treat them with utmost kindness and respect, even if they oppose your faith (Quran 31:15)</li>
+                        <li><strong>Kindness to All Relatives:</strong> Keep ties with extended family members</li>
+                        <li><strong>Patience in Adversity:</strong> Expect initial resistance; respond with beautiful patience</li>
+                        <li><strong>No Compulsion:</strong> You cannot force faith on anyone (Quran 2:256)</li>
+                    </ul>
+                </div>
+                
+                <div class="quote">
+                    "Whoever believes in Allah and the Last Day, let him maintain his family ties."
+                    <cite>- Prophet Muhammad ﷺ (Bukhari & Muslim)</cite>
+                </div>
+                
+                <div class="card">
+                    <h3>🎭 Understanding Common Family Reactions</h3>
+                    <ul>
+                        <li><strong>Shock & Denial:</strong> "This is just a phase" - Give them time to process</li>
+                        <li><strong>Fear & Concern:</strong> "We're worried about you" - Address misconceptions calmly</li>
+                        <li><strong>Anger & Rejection:</strong> "How could you do this to us?" - Maintain composure and love</li>
+                        <li><strong>Bargaining:</strong> "Can't you practice privately?" - Explain Islam gently but firmly</li>
+                        <li><strong>Acceptance:</strong> May come gradually - be patient and grateful</li>
+                    </ul>
+                </div>
+                
+                <div class="tip-box">
+                    <h4>💡 Pro Tip: The Long Game</h4>
+                    <p>Your family's acceptance may take months or even years. The Prophet Muhammad ﷺ faced rejection from his own uncle for 23 years. What matters is your consistency in faith and kindness toward them. Your character is your greatest dawah (invitation to Islam).</p>
+                </div>
+            </div>
+            
+            <!-- Communication Section -->
+            <div id="communication" class="section-content">
+                <div class="card">
+                    <h3>🗣️ The Art of Wise Communication</h3>
+                    <p style="margin-bottom: 15px;">The Quran teaches us to call to the way of our Lord with wisdom and beautiful preaching (16:125).</p>
+                    <ul>
+                        <li><strong>Listen More Than You Speak:</strong> Understand their concerns before responding</li>
+                        <li><strong>Use "I" Statements:</strong> "I feel fulfilled" rather than "You're wrong about Islam"</li>
+                        <li><strong>Acknowledge Emotions:</strong> "I understand this is difficult for you"</li>
+                        <li><strong>Set Boundaries Lovingly:</strong> "I respect your beliefs and ask the same in return"</li>
+                        <li><strong>Pick Your Battles:</strong> Not every comment needs a response</li>
+                    </ul>
+                </div>
+                
+                <div class="conversation-starter">
+                    <strong>Conversation Starter:</strong> "Mom/Dad, I know my decision to embrace Islam came as a surprise. I want you to know that this doesn't change how much I love and respect you. Can we talk about what concerns you most?"
+                </div>
+                
+                <div class="card">
+                    <h3>🚫 Common Mistakes to Avoid</h3>
+                    <ul>
+                        <li>Being overly critical of their beliefs or practices</li>
+                        <li>Becoming isolated from family gatherings</li>
+                        <li>Using Islamic jargon they don't understand</li>
+                        <li>Being defensive or argumentative</li>
+                        <li>Forcing Islamic practices on family events</li>
+                        <li>Neglecting to show appreciation for their support (if any)</li>
+                    </ul>
+                </div>
+                
+                <div class="conversation-starter">
+                    <strong>When They Ask: "Don't you love us anymore?"</strong><br>
+                    "Of course I love you - that will never change. Islam actually taught me to love and respect you even more. In fact, one of the most emphasized teachings in Islam is to honor and care for parents and family."
+                </div>
+            </div>
+            
+            <!-- Dawah Section -->
+            <div id="dawah" class="section-content">
+                <div class="card">
+                    <h3>🌟 Dawah Through Character</h3>
+                    <p style="margin-bottom: 15px;">The most powerful dawah is living Islam beautifully. Your family is watching how Islam changes you.</p>
+                    <ul>
+                        <li><strong>Be More Patient:</strong> Show them Islam has made you calmer and wiser</li>
+                        <li><strong>Be More Helpful:</strong> Increase your service to family members</li>
+                        <li><strong>Be More Honest:</strong> Let your integrity shine</li>
+                        <li><strong>Be More Grateful:</strong> Express appreciation more often</li>
+                        <li><strong>Be More Forgiving:</strong> Let go of past grievances</li>
+                    </ul>
+                </div>
+                
+                <div class="quote">
+                    "Invite to the way of your Lord with wisdom and good instruction, and argue with them in a way that is best."
+                    <cite>- Quran 16:125</cite>
+                </div>
+                
+                <div class="card">
+                    <h3>📚 Sharing Knowledge Wisely</h3>
+                    <ul>
+                        <li><strong>Start with Common Ground:</strong> Shared values like charity, honesty, family</li>
+                        <li><strong>Answer Questions Honestly:</strong> "I don't know, but I can find out" is perfectly fine</li>
+                        <li><strong>Share Personal Impact:</strong> "Islam has helped me with..."</li>
+                        <li><strong>Offer Resources:</strong> Books, documentaries, or lectures they can explore independently</li>
+                        <li><strong>Invite to Events:</strong> Open houses at mosques, interfaith dinners</li>
+                    </ul>
+                </div>
+                
+                <div class="tip-box">
+                    <h4>💡 Dawah Opportunity: Holiday Season</h4>
+                    <p>Family gatherings during their religious holidays are opportunities to show Islamic character, not avoid family. Attend with joy, bring food (halal for you), give gifts, and participate in family time. Your presence with good character speaks volumes.</p>
+                </div>
+                
+                <div class="conversation-starter">
+                    <strong>When They Ask: "What do Muslims believe about Jesus?"</strong><br>
+                    "We love and revere Jesus deeply. Muslims believe he was one of the greatest prophets, born miraculously to the Virgin Mary, performed miracles by God's permission, and will return before the end of time. The main difference is we believe he was a prophet, not divine."
+                </div>
+            </div>
+            
+            <!-- Challenges Section -->
+            <div id="challenges" class="section-content">
+                <div class="card">
+                    <h3>⚡ Common Challenges & Islamic Solutions</h3>
+                    
+                    <h4 style="margin: 20px 0 10px 0; color: #2a5298;">Challenge: Family Events with Prohibited Elements</h4>
+                    <p style="margin-bottom: 10px;"><strong>Solution:</strong> Attend and participate in permissible activities. Politely decline alcohol or pork. Bring your own halal food if needed. Your presence matters more than the menu.</p>
+                    
+                    <h4 style="margin: 20px 0 10px 0; color: #2a5298;">Challenge: Prayer Times During Family Activities</h4>
+                    <p style="margin-bottom: 10px;"><strong>Solution:</strong> Explain prayer is non-negotiable but brief. Find a quiet space, pray, and return. Most families adapt once they see your consistency and politeness.</p>
+                    
+                    <h4 style="margin: 20px 0 10px 0; color: #2a5298;">Challenge: Fasting During Ramadan</h4>
+                    <p style="margin-bottom: 10px;"><strong>Solution:</strong> Explain it's temporary (one month). Share iftar (breaking fast) with family. Let them see the spiritual benefits you experience.</p>
+                    
+                    <h4 style="margin: 20px 0 10px 0; color: #2a5298;">Challenge: Dress Code Changes (Hijab/Modest Clothing)</h4>
+                    <p style="margin-bottom: 10px;"><strong>Solution:</strong> Introduce changes gradually if possible. Explain the spiritual reasons. Show that modesty doesn't mean being less yourself.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>🛡️ Dealing with Hostility</h3>
+                    <ul>
+                        <li><strong>Don't Take It Personally:</strong> Their reaction is often fear of losing you, not hatred of Islam</li>
+                        <li><strong>Maintain Boundaries:</strong> You don't have to tolerate abuse; distance if necessary</li>
+                        <li><strong>Seek Support:</strong> Talk to other reverts, mentors, or counselors</li>
+                        <li><strong>Make Dua:</strong> Constantly pray for their guidance and softened hearts</li>
+                        <li><strong>Remember the Prophets:</strong> They faced rejection from loved ones too</li>
+                    </ul>
+                </div>
+                
+                <div class="quote">
+                    "And We have enjoined upon man [care] for his parents. His mother carried him in weakness upon weakness... But if they endeavor to make you associate with Me that of which you have no knowledge, do not obey them but accompany them in [this] world with appropriate kindness."
+                    <cite>- Quran 31:14-15</cite>
+                </div>
+            </div>
+            
+            <!-- Resources Section -->
+            <div id="resources" class="section-content">
+                <div class="card">
+                    <h3>📖 Essential Learning Resources</h3>
+                    
+                    <h4 style="margin: 20px 0 10px 0; color: #2a5298;">Foundational Books:</h4>
+                    <ul>
+                        <li>"The New Muslim's Field Guide" by Theresa Corbin</li>
+                        <li>"Being Muslim: A Practical Guide" by Asad Tarsin</li>
+                        <li>"Fortress of the Muslim" - Daily supplications</li>
+                        <li>"Riyadh as-Salihin" - Authentic hadith collection</li>
+                    </ul>
+                    
+                    <h4 style="margin: 20px 0 10px 0; color: #2a5298;">For Family Understanding:</h4>
+                    <ul>
+                        <li>"The Complete Idiot's Guide to Understanding Islam" - accessible for non-Muslims</li>
+                        <li>"Islam: What Non-Muslims Should Know" by John Ankerberg & John Weldon</li>
+                        <li>"My Son/Daughter Became Muslim" - resources for parents</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🎓 Continued Education Plan</h3>
+                    <ul>
+                        <li><strong>Find a Teacher/Mentor:</strong> A knowledgeable Muslim who can guide you</li>
+                        <li><strong>Join New Muslim Classes:</strong> Most mosques offer structured programs</li>
+                        <li><strong>Study Arabic:</strong> Even basics help you connect with prayers and Quran</li>
+                        <li><strong>Read Prophetic Biography:</strong> Learn from the best example, Muhammad ﷺ</li>
+                        <li><strong>Attend Halaqas:</strong> Study circles build knowledge and community</li>
+                        <li><strong>Online Courses:</strong> Bayyinah, SeekersGuidance, Islamic Online University</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🤝 Building Your Muslim Support Network</h3>
+                    <ul>
+                        <li>Connect with other reverts in your area</li>
+                        <li>Join online revert support groups</li>
+                        <li>Attend mosque programs and social events</li>
+                        <li>Find a "Muslim buddy" for questions and support</li>
+                        <li>Participate in community service with Muslim organizations</li>
+                    </ul>
+                </div>
+                
+                <div class="tip-box">
+                    <h4>💡 Balance is Key</h4>
+                    <p>While learning about Islam, don't neglect your family relationships. Schedule specific times for Islamic study, prayer, and mosque activities, but also dedicate quality time to family. Show them that Islam enhances your ability to be a better family member, not replaces them.</p>
+                </div>
+            </div>
+            
+            <!-- Progress Tracker -->
+            <div class="progress-section">
+                <h3 style="color: #1e3c72; margin-bottom: 15px;">Your Journey Progress</h3>
+                <p>Track your growth as you strengthen both your faith and family connections.</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar">0%</div>
+                </div>
+                <p style="margin-top: 15px; text-align: center; font-size: 14px;">Complete the checklist items to track your progress!</p>
+            </div>
+            
+            <div style="text-align: center; margin: 40px 0;">
+                <button class="action-button" onclick="window.print()">📄 Print This Guide</button>
+                <button class="action-button" onclick="resetProgress()">🔄 Reset Progress</button>
+            </div>
+            
+            <div style="background: #f0f7ff; padding: 30px; border-radius: 12px; text-align: center; margin-top: 40px;">
+                <h3 style="color: #1e3c72; margin-bottom: 15px;">Remember, Dear Brother/Sister</h3>
+                <p style="line-height: 1.8; color: #333; max-width: 700px; margin: 0 auto;">
+                    Your journey as a Muslim is both deeply personal and beautifully communal. While you may face challenges with family, remember that maintaining these ties with kindness, patience, and wisdom is part of your worship. Your good character is the best invitation to Islam. Trust in Allah's plan, be patient, and know that countless reverts before you have successfully navigated this path. You are not alone—the entire Ummah is your family now, and your biological family may yet be guided through your example.
+                </p>
+                <p style="margin-top: 20px; font-weight: 600; color: #2a5298;">May Allah make this journey easy for you and guide your loved ones. Ameen.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section-content');
+            const buttons = document.querySelectorAll('.tab-button');
+            
+            sections.forEach(section => section.classList.remove('active'));
+            buttons.forEach(button => button.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+            const checked = document.querySelectorAll('.checklist-item input[type="checkbox"]:checked').length;
+            const total = checkboxes.length;
+            const percentage = Math.round((checked / total) * 100);
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '%';
+        }
+        
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset your progress?')) {
+                const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+                checkboxes.forEach(checkbox => checkbox.checked = false);
+                updateProgress();
+            }
+        }
+    </script>
+</body>
+</html>
